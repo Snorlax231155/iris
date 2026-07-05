@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IrisLens | Botanical Classification AI</title>
+    <!-- Google Fonts: Outfit and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="forest-glow"></div>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-seedling logo-icon"></i>
+                <span class="logo-text">Iris<span class="gradient-text">Lens</span></span>
+            </div>
+            <p class="tagline">Neural classification engine for Iris flowers using morphological parameters</p>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-grid">
+            <!-- Left: Parameters -->
+            <section class="card form-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-leaf header-icon"></i>
+                    <h2>Morphological Dimensions</h2>
+                </div>
+
+                <form id="iris-form" class="prediction-form">
+                    <!-- Sepal Length -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="sepal_length"><i class="fa-solid fa-ruler-horizontal input-icon"></i> Sepal Length</label>
+                            <span id="sepal-len-val" class="slider-badge">5.1 cm</span>
+                        </div>
+                        <input type="range" id="sepal_length" min="4.0" max="8.0" value="5.1" step="0.1">
+                    </div>
+
+                    <!-- Sepal Width -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="sepal_width"><i class="fa-solid fa-ruler-vertical input-icon"></i> Sepal Width</label>
+                            <span id="sepal-wid-val" class="slider-badge">3.5 cm</span>
+                        </div>
+                        <input type="range" id="sepal_width" min="2.0" max="4.5" value="3.5" step="0.1">
+                    </div>
+
+                    <!-- Petal Length -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="petal_length"><i class="fa-solid fa-ruler-horizontal input-icon"></i> Petal Length</label>
+                            <span id="petal-len-val" class="slider-badge">1.4 cm</span>
+                        </div>
+                        <input type="range" id="petal_length" min="1.0" max="7.0" value="1.4" step="0.1">
+                    </div>
+
+                    <!-- Petal Width -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="petal_width"><i class="fa-solid fa-ruler-vertical input-icon"></i> Petal Width</label>
+                            <span id="petal-wid-val" class="slider-badge">0.2 cm</span>
+                        </div>
+                        <input type="range" id="petal_width" min="0.1" max="2.5" value="0.2" step="0.1">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span>Classify Species</span>
+                        <i class="fa-solid fa-microscope btn-icon"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right: Results & Probabilities -->
+            <section class="card result-card">
+                <div class="result-placeholder" id="result-placeholder">
+                    <div class="animated-bloom">
+                        <div class="petal p1"></div>
+                        <div class="petal p2"></div>
+                        <div class="petal p3"></div>
+                        <i class="fa-solid fa-eye placeholder-icon"></i>
+                    </div>
+                    <h3>Classifier Ready</h3>
+                    <p>Configure the physical measurements of the Iris flower on the left and hit Classify to run the model.</p>
+                </div>
+
+                <div class="result-display hidden" id="result-display">
+                    <span class="status-indicator"><i class="fa-solid fa-circle-nodes"></i> ML Inference Complete</span>
+                    <h3 class="species-title">Identified Species</h3>
+                    
+                    <h1 class="species-name" id="predicted-species">Iris Setosa</h1>
+
+                    <!-- Probability Bars -->
+                    <div class="probability-section">
+                        <h4>Class Probabilities</h4>
+                        
+                        <!-- Setosa -->
+                        <div class="prob-row">
+                            <div class="prob-labels">
+                                <span class="prob-name">Setosa</span>
+                                <span class="prob-val" id="prob-setosa">0%</span>
+                            </div>
+                            <div class="prob-bar-bg">
+                                <div class="prob-bar-fill fill-setosa" id="bar-setosa" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Versicolor -->
+                        <div class="prob-row">
+                            <div class="prob-labels">
+                                <span class="prob-name">Versicolor</span>
+                                <span class="prob-val" id="prob-versicolor">0%</span>
+                            </div>
+                            <div class="prob-bar-bg">
+                                <div class="prob-bar-fill fill-versicolor" id="bar-versicolor" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Virginica -->
+                        <div class="prob-row">
+                            <div class="prob-labels">
+                                <span class="prob-name">Virginica</span>
+                                <span class="prob-val" id="prob-virginica">0%</span>
+                            </div>
+                            <div class="prob-bar-bg">
+                                <div class="prob-bar-fill fill-virginica" id="bar-virginica" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State overlay -->
+                <div class="loading-overlay hidden" id="loading-overlay">
+                    <div class="spinner-container">
+                        <div class="custom-spinner"></div>
+                        <p>Running classifier calculations...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Powered by RandomForestClassifier | Deployed via Docker Container</p>
+        </footer>
+    </div>
+
+    <!-- JS Logic -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
